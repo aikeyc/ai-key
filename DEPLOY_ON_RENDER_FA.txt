@@ -1,0 +1,68 @@
+راهنمای استقرار Backend برای KEY AI 4.0
+=======================================
+
+واقعیت مهم
+----------
+این بسته آماده استقرار است، اما تا وقتی از حساب Render یا میزبان دیگری Deploy نشود، URL واقعی ندارد. من به حساب میزبانی شما دسترسی ندارم و نمی‌توانم به‌جای شما سرویس عمومی بسازم. پس از استقرار، Render یک URL از نوع https://....onrender.com می‌دهد.
+
+روش پیشنهادی: Render Blueprint (بدون نیاز به کارت برای پلن Free، با محدودیت خواب سرویس)
+-------------------------------------------------------------------------------
+۱) فایل ZIP را استخراج کن. پوشه KEY_AI_Backend_Deploy را باز کن.
+۲) در GitHub یک repository جدید و خالی بساز (مثلاً key-ai-backend).
+۳) فایل‌های داخل همین پوشه را در ریشه repository بارگذاری کن؛ مخصوصاً render.yaml، package.json و server.js. خود پوشه را به‌عنوان یک زیرپوشه داخل repo نگذار.
+۴) در Render ثبت‌نام/ورود کن و از Dashboard گزینه New > Blueprint را بزن.
+۵) repository مربوط به key-ai-backend را وصل کن و Blueprint را Deploy کن.
+۶) Render از روی render.yaml سرویس را می‌سازد و KEYAI_ACCESS_TOKEN را خودش به‌صورت تصادفی تولید می‌کند.
+۷) پس از پایان Deploy، URL سرویس را از داشبورد کپی کن. آدرس سلامت باید چنین باشد:
+   https://YOUR-SERVICE.onrender.com/api/health
+   پاسخ باید JSON با ok:true و auth:true باشد.
+۸) در Render > سرویس > Environment، کلیدهای API را فقط برای سرویس‌هایی که واقعاً کلیدشان را داری اضافه کن. نمونه:
+   OPENAI_API_KEY
+   GEMINI_API_KEY
+   ANTHROPIC_API_KEY
+   XAI_API_KEY
+   DEEPSEEK_API_KEY
+   MISTRAL_API_KEY
+   OPENROUTER_API_KEY
+   YOUTUBE_API_KEY
+   SOUNDCLOUD_CLIENT_ID و SOUNDCLOUD_CLIENT_SECRET
+   بعد از تغییر Environment، سرویس را Redeploy کن.
+۹) در Render > Environment مقدار KEYAI_ACCESS_TOKEN را نمایش/کپی کن. این توکن را با کسی به اشتراک نگذار.
+۱۰) در KEY AI > تنظیمات و سلامت برنامه:
+   - آدرس Backend: https://YOUR-SERVICE.onrender.com
+   - توکن دسترسی Backend: مقدار KEYAI_ACCESS_TOKEN
+   - «فعال‌سازی توکن برای این نشست» را بزن.
+   - «بررسی اتصال» را بزن.
+۱۱) در قسمت مدیریت سرویس‌ها و مدل‌ها، مدل را اضافه کن. نام ارائه‌دهنده باید با کلید سرور متناظر باشد؛ برای نمونه OpenAI با OPENAI_API_KEY، Google/Gemini با GEMINI_API_KEY، Claude با ANTHROPIC_API_KEY و Grok با XAI_API_KEY.
+
+تست سلامت و خطاها
+-----------------
+- /api/health عمومی است و برای بررسی اتصال به توکن نیاز ندارد.
+- /api/chat، /api/youtube/search و /api/soundcloud/search به Bearer token نیاز دارند.
+- اگر health باز شد ولی چت خطای 401 داد: توکن در برنامه اشتباه/فعال‌نشده است.
+- اگر 503 و پیام کلید backend دیدی: API key همان ارائه‌دهنده در Environment سرور تنظیم نشده است.
+- اگر خطای CORS دیدی: مقدار CORS_ORIGINS باید شامل origin اپ باشد. این نسخه origin=null و appassets.androidplatform.net را در پیش‌فرض مجاز کرده است.
+- اگر مدل خطای 400/404 داد: Model ID یا دسترسی حساب ارائه‌دهنده درست نیست.
+- پلن رایگان Render پس از ۱۵ دقیقه بی‌درخواست می‌خوابد و درخواست بعدی ممکن است حدود یک دقیقه برای بیدارشدن زمان ببرد. برای کار مداوم پلن همیشه‌روشن لازم است.
+
+نکات امنیتی و هزینه
+------------------
+- هیچ API Key ارائه‌دهنده را در خود APK/HTML وارد نکن؛ فقط در Environment سرور.
+- KEYAI_ACCESS_TOKEN را در گفتگو، اسکرین‌شات عمومی یا GitHub منتشر نکن.
+- درخواست هر مدل می‌تواند هزینه مصرف API ایجاد کند؛ ابتدا یک مدل و یک پیام کوتاه را آزمایش کن.
+- Render Free برای نمونه و تست است، نه سرویس حیاتی/تولیدی؛ فایل‌سیستم آن پایدار نیست و این Backend اطلاعات شخصی را روی دیسک ذخیره نمی‌کند.
+- برای چندکاربره‌کردن، احراز هویت کاربر، سهمیه مصرف و ثبت امن رویدادها باید جداگانه اضافه شود.
+
+SoundCloud و YouTube
+--------------------
+YouTube درون برنامه با YOUTUBE_API_KEY کار می‌کند؛ سهمیه و دسترسی را در Google Cloud بررسی کن.
+SoundCloud API درون برنامه به Client ID/Secret معتبر نیاز دارد؛ اگر این اعتبار را نداری، جست‌وجوی وب‌سایت SoundCloud از داخل بخش خودش همچنان مسیر جایگزین است.
+
+فایل‌های این بسته
+-----------------
+server.js          سرور API
+render.yaml        تنظیم Blueprint برای Render
+package.json       اسکریپت‌های Node
+Dockerfile         ساخت کانتینر
+.env.example       نمونه متغیرها، بدون secret واقعی
+smoke-test.mjs     تست محلی مسیرهای سلامت و احراز هویت

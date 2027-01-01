@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="KEY AI 4.0 — فضای کاری هوش مصنوعی، پژوهش و تولید محتوا">
+<style>
+:root{--bg:#09111e;--bg2:#0e1a2b;--panel:#111f32;--panel2:#172a42;--line:#2b405c;--text:#eef4ff;--muted:#a7b8cf;--accent:#63d5c3;--accent2:#39b7ed;--danger:#ff7688;--warning:#f3c56b;--shadow:0 16px 40px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1b3550 0,transparent 45%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.65;font-size:14px}button,input,textarea,select{font:inherit}button,a{touch-action:manipulation}.topbar{height:76px;position:sticky;top:0;z-index:5;background:#0b1525ee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100vw - 1440px)/2))}.brand{display:flex;align-items:center;gap:12px}.brandmark{height:43px;width:43px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#348fbd);display:grid;place-items:center;color:#09201e;font-weight:900;font-size:24px}.brand strong{font-size:20px;letter-spacing:.4px}.brand small{display:block;color:var(--muted);font-size:11px}.version,.badge{border:1px solid #36655f;color:var(--accent);border-radius:30px;padding:2px 9px;font-size:11px}.top-actions{display:flex;gap:8px;align-items:center}.icon-btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;width:40px;height:40px;font-size:23px;cursor:pointer}.app-shell{max-width:1480px;margin:auto;display:grid;grid-template-columns:225px minmax(0,1fr);min-height:calc(100vh - 76px)}.sidebar{border-left:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:6px;background:#0c1727}.nav-item{background:transparent;border:1px solid transparent;color:var(--muted);text-align:right;padding:11px 13px;border-radius:11px;cursor:pointer}.nav-item span{display:inline-block;width:27px;color:var(--accent);font-size:17px}.nav-item.active,.nav-item:hover{background:#172a41;border-color:#2b4966;color:var(--text)}.sidebar-foot{margin-top:auto;font-size:10px;color:#7e91aa;padding:15px 5px}.main{padding:25px;min-width:0}.page{animation:fade .16s ease}@keyframes fade{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}.hidden{display:none!important}.page-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}.page-heading h1{font-size:25px;margin:2px 0}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--accent);margin:0}.muted{color:var(--muted)}.page-heading .muted{margin:2px 0}.btn{border:1px solid var(--line);border-radius:11px;padding:10px 15px;color:var(--text);background:var(--panel2);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn.primary{background:var(--accent);color:#08201d;border-color:transparent;font-weight:bold}.btn.secondary{background:#204452;border-color:#326a70}.btn.outline{background:transparent}.btn.danger{background:#3a202c;border-color:#6d3444;color:#ffc1cc}.btn:disabled{opacity:.45;cursor:not-allowed}.full{width:100%}.text-btn{color:var(--accent);background:transparent;border:0;cursor:pointer}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.stat-card,.panel{background:linear-gradient(150deg,#13233a,#0f1b2d);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}.stat-card span{display:block;color:var(--muted);font-size:12px}.stat-card b{display:block;font-size:25px;margin-top:5px}.dashboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.span-2{grid-column:span 2}.span-3{grid-column:span 3}.panel h2,.panel h3{margin:0 0 12px}.panel h2{font-size:18px}.panel h3{font-size:15px}.panel-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:12px}.panel-head h2{margin:0}.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.quick-card{border:1px solid var(--line);border-radius:13px;padding:15px 10px;background:#0c1929;color:var(--text);text-align:right;cursor:pointer}.quick-card span{font-size:25px;color:var(--accent);display:block}.quick-card b{display:block;margin:7px 0 2px}.quick-card small{color:var(--muted);font-size:11px}.health-list{display:grid;gap:8px}.health-row{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #253950;padding:7px 0;gap:8px}.ok{color:#7ce2bd}.bad{color:#ff9ba8}.warning{color:var(--warning);font-size:12px}.chat-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:13px}.chat-panel{padding:12px}.chat-toolbar{display:flex;gap:10px;margin-bottom:12px}.grow{flex:1}.chatlog{height:min(57vh,650px);min-height:310px;overflow:auto;background:#091522;border:1px solid var(--line);border-radius:13px;padding:12px}.message{max-width:94%;padding:11px 13px;margin:8px 0;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}.message.user{background:#1b4a55;margin-right:auto}.message.assistant{background:#1c2d46;margin-left:auto}.message.error{border:1px solid #783c4c;background:#301c29}.message .meta{display:block;color:#a7bacf;font-size:10px;margin-bottom:5px}.composer{margin-top:10px}.composer textarea{width:100%;resize:vertical;min-height:65px}.composer-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px}.side-panel{align-self:start}.side-panel p{font-size:12px}.check-list{display:grid;gap:7px;margin:12px 0}.check-item{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12px}.check-item input{width:auto}.divider{height:1px;background:var(--line);margin:16px 0}.compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.compare-card{background:#0e1a2b;border:1px solid var(--line);border-radius:13px;padding:13px}.compare-card h3{margin:0 0 9px;color:var(--accent)}.compare-card p{white-space:pre-wrap;overflow-wrap:anywhere}.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card-grid{display:grid;gap:10px;align-content:start}.agent-card,.list-card{border:1px solid var(--line);background:#0e1a2b;padding:13px;border-radius:13px}.agent-card h3,.list-card b{margin:0 0 4px}.agent-card p{font-size:12px;color:var(--muted)}label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}input,textarea,select{width:100%;background:#091624;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 11px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 2px #63d5c322}textarea{line-height:1.7}.form-actions,.search-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.form-actions>*{flex:1}.search-row input{flex:1;min-width:150px}.empty-state{color:var(--muted);padding:16px;text-align:center;font-size:13px}.task-row,.memory-row,.note-row{padding:10px 0;border-bottom:1px solid var(--line)}.task-row{display:flex;gap:8px;align-items:center}.task-row input{width:auto}.tag{font-size:10px;padding:2px 7px;background:#244253;color:#bce7e1;border-radius:20px}.status-line{font-size:12px;padding:9px 0;color:var(--muted)}.details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.details summary{cursor:pointer;color:var(--accent)}.media-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.media-card{display:grid;grid-template-columns:120px 1fr;gap:10px;border:1px solid var(--line);border-radius:12px;padding:9px;background:#0a1727}.media-card img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:8px}.media-card b{display:block;font-size:12px}.media-card small{color:var(--muted)}.media-card a{color:var(--accent);font-size:12px}.player-box{margin:12px 0;min-height:125px}.player-box iframe{width:100%;height:166px;border:0;border-radius:12px}.file-button{display:inline-flex;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px 14px;cursor:pointer}.file-button input{display:none}.list-compact .list-card{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:7px}.modal-backdrop{position:fixed;inset:0;z-index:20;background:#000b;display:grid;place-items:start center;padding:7vh 14px;overflow:auto}.modal{width:min(760px,100%);background:#101d30;border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow)}.search-results{max-height:60vh;overflow:auto;margin-top:12px}.search-hit{padding:10px;border-bottom:1px solid var(--line);cursor:pointer}.search-hit:hover{background:#1a2b42}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#d4f8ed;color:#06211e;padding:10px 16px;border-radius:12px;z-index:30;transition:.2s;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:950px){.app-shell{grid-template-columns:1fr}.sidebar{position:sticky;top:76px;z-index:4;flex-direction:row;overflow-x:auto;padding:7px;border-left:0;border-bottom:1px solid var(--line)}.nav-item{white-space:nowrap;padding:8px 11px}.nav-item span{width:auto;margin-left:4px}.sidebar-foot{display:none}.main{padding:16px}.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.span-3{grid-column:span 2}.chat-layout{grid-template-columns:1fr}.side-panel{display:none}}
+@media(max-width:620px){.topbar{height:65px;padding:0 12px}.app-shell{min-height:calc(100vh - 65px)}.sidebar{top:65px}.main{padding:12px}.brand small{font-size:9px}.page-heading{align-items:flex-start;flex-direction:column}.stats-grid{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}.span-2,.span-3{grid-column:span 1}.quick-grid{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}.chat-toolbar{flex-direction:column}.chatlog{height:48vh}.media-results{grid-template-columns:1fr}.media-card{grid-template-columns:100px 1fr}.media-card img{width:100px}.composer-actions{align-items:stretch;flex-direction:column}.composer-actions .btn{width:100%}.top-actions .badge{display:none}.compare-grid{grid-template-columns:1fr}}
+
+</style>
+<title>KEY AI 4.0</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brandmark">K</div><div><strong>KEY AI <span class="version">4.0</span></strong><small>مرکز فرماندهی هوش مصنوعی و تولید محتوا</small></div></div>
+  <div class="top-actions"><span id="connectionBadge" class="badge muted">محلی</span><button class="icon-btn" id="globalSearchBtn" title="جست‌وجو">⌕</button><button class="icon-btn" id="installBtn" hidden title="نصب برنامه">⇩</button></div>
+</header>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <button class="nav-item active" data-page="dashboard"><span>⌂</span> داشبورد</button>
+  <button class="nav-item" data-page="chat"><span>✧</span> مرکز گفت‌وگو</button>
+  <button class="nav-item" data-page="agents"><span>◈</span> سازنده دستیار</button>
+  <button class="nav-item" data-page="projects"><span>▤</span> پروژه‌ها و وظایف</button>
+  <button class="nav-item" data-page="research"><span>⌕</span> تحقیق و دانش</button>
+  <button class="nav-item" data-page="creator"><span>▶</span> استودیوی YouTube</button>
+  <button class="nav-item" data-page="soundcloud"><span>♫</span> استودیوی SoundCloud</button>
+  <button class="nav-item" data-page="library"><span>▣</span> کتابخانه</button>
+  <button class="nav-item" data-page="settings"><span>⚙</span> تنظیمات و سلامت</button>
+  <div class="sidebar-foot">KEY AI · داده‌ها روی دستگاه تو ذخیره می‌شوند.</div>
+</aside>
+<main class="main">
+<!-- DASHBOARD -->
+<section id="page-dashboard" class="page">
+  <div class="page-heading"><div><p class="eyebrow">WORKSPACE</p><h1>داشبورد مرکزی</h1><p class="muted">پروژه‌ها، دستیارها و محتوای خودت را از یک نقطه مدیریت کن.</p></div><button class="btn primary" data-goto="chat">شروع گفت‌وگو</button></div>
+  <div class="stats-grid"><article class="stat-card"><span>دستیارها</span><b id="statAgents">1</b></article><article class="stat-card"><span>گفت‌وگوها</span><b id="statMessages">0</b></article><article class="stat-card"><span>پروژه‌ها</span><b id="statProjects">0</b></article><article class="stat-card"><span>یادداشت‌ها</span><b id="statNotes">0</b></article></div>
+  <div class="dashboard-grid">
+    <article class="panel span-2"><div class="panel-head"><h2>دسترسی سریع</h2><span class="muted">ابزارهای اصلی</span></div><div class="quick-grid">
+      <button class="quick-card" data-goto="chat"><span>✧</span><b>چندهوش‌مصنوعی</b><small>گفت‌وگو و مقایسه پاسخ‌ها</small></button>
+      <button class="quick-card" data-goto="research"><span>⌕</span><b>تحقیق</b><small>جست‌وجوی دانش و منابع</small></button>
+      <button class="quick-card" data-goto="creator"><span>▶</span><b>YouTube</b><small>جست‌وجو و برنامه‌ریزی محتوا</small></button>
+      <button class="quick-card" data-goto="soundcloud"><span>♫</span><b>SoundCloud</b><small>آرشیو، جست‌وجو و پخش</small></button>
+    </div></article>
+    <article class="panel"><div class="panel-head"><h2>وضعیت اتصال</h2><button class="text-btn" data-goto="settings">تنظیمات</button></div><div id="dashboardHealth" class="health-list"></div></article>
+    <article class="panel span-3"><div class="panel-head"><h2>کارهای اخیر</h2><button class="text-btn" data-goto="projects">نمایش پروژه‌ها</button></div><div id="recentTasks" class="empty-state">هنوز کاری ثبت نشده است.</div></article>
+  </div>
+</section>
+<!-- CHAT -->
+<section id="page-chat" class="page hidden">
+ <div class="page-heading"><div><p class="eyebrow">AI HUB</p><h1>مرکز گفت‌وگو</h1><p class="muted">یک مدل را انتخاب کن یا چند مدل را هم‌زمان برای نقد و مقایسه به کار بگیر.</p></div><button class="btn outline" id="manageProvidersBtn">＋ افزودن هوش مصنوعی</button></div>
+ <div class="chat-layout">
+  <div class="panel chat-panel">
+   <div class="chat-toolbar"><label class="grow">دستیار فعال<select id="chatAgentSelect"></select></label><label class="grow">مدل پاسخ‌گو<select id="chatProviderSelect"></select></label></div>
+   <div class="chatlog" id="chatLog"><div class="empty-state">پیامت را بنویس تا گفتگو شروع شود.</div></div>
+   <div class="composer"><textarea id="chatInput" rows="2" placeholder="پیام خود را بنویس... (برای ارسال: Ctrl + Enter)"></textarea><div class="composer-actions"><span class="muted" id="chatStatus">برای پاسخ هوشمند، اتصال مدل را در تنظیمات فعال کن.</span><button class="btn primary" id="sendChatBtn">ارسال ↗</button></div></div>
+  </div>
+  <aside class="panel side-panel"><h3>کار با چند مدل</h3><p class="muted">مدل‌های موردنظر را انتخاب کن. هرکدام جداگانه پاسخ می‌دهند؛ سپس می‌توانی جواب‌ها را مقایسه کنی.</p><div id="compareProviders" class="check-list"></div><button class="btn secondary full" id="compareBtn">اجرای مقایسه موازی</button><div class="divider"></div><h3>دستور دستیار</h3><p class="muted" id="activeAgentSummary">دستیار پیش‌فرض</p><button class="btn outline full" id="copyAgentPromptBtn">کپی دستور و حافظه</button></aside>
+ </div>
+ <div id="compareResults" class="compare-grid hidden"></div><section id="synthesisPanel" class="panel hidden" style="margin-top:13px"><div class="panel-head"><h2>داوری و ترکیب پاسخ‌ها</h2><button class="btn secondary" id="synthesizeBtn">ترکیب پاسخ‌های مدل‌ها</button></div><div id="synthesisResult" class="muted">بعد از مقایسه چند مدل، اینجا می‌توان پاسخ‌ها را به یک جمع‌بندی تبدیل کرد.</div></section>
+</section>
+<!-- AGENTS -->
+<section id="page-agents" class="page hidden">
+ <div class="page-heading"><div><p class="eyebrow">AI BUILDER</p><h1>سازنده دستیار اختصاصی</h1><p class="muted">برای هر حوزه، دستیار جداگانه با نقش، سبک و حافظه خودش بساز.</p></div><button class="btn primary" id="newAgentBtn">＋ دستیار جدید</button></div>
+ <div class="two-col"><div id="agentCards" class="card-grid"></div><div class="panel"><h2 id="agentFormTitle">ساخت دستیار</h2><input type="hidden" id="agentId"><label>نام دستیار<input id="agentName" placeholder="مثلاً پژوهشگر تاریخی"></label><label>نقش و مأموریت<input id="agentRole" placeholder="مأموریت اصلی دستیار"></label><label>تخصص‌ها<input id="agentSkills" placeholder="تحقیق، کدنویسی، تحلیل... "></label><label>سبک پاسخ<textarea id="agentStyle" rows="2" placeholder="مستند، منتقد، دقیق..."></textarea></label><label>دستورالعمل<textarea id="agentPrompt" rows="4" placeholder="قواعد کاری دستیار را بنویس..."></textarea></label><label>محدودیت‌ها<textarea id="agentLimits" rows="2" placeholder="چه کارهایی انجام ندهد؟"></textarea></label><div class="form-actions"><button class="btn primary" id="saveAgentBtn">ذخیره دستیار</button><button class="btn outline" id="clearAgentBtn">فرم جدید</button><button class="btn danger" id="deleteAgentBtn">حذف</button></div><div class="divider"></div><h3>حافظه این دستیار</h3><label>یادداشت حافظه<textarea id="agentMemoryInput" rows="2" placeholder="اطلاعاتی که در گفتگوهای بعدی لازم است..."></textarea></label><button class="btn secondary" id="addAgentMemoryBtn">افزودن به حافظه</button><div id="agentMemoryList"></div></div></div>
+</section>
+<!-- PROJECTS -->
+<section id="page-projects" class="page hidden">
+ <div class="page-heading"><div><p class="eyebrow">PROJECTS</p><h1>پروژه‌ها و وظایف</h1><p class="muted">هر ایده را به پروژه و وظیفه قابل پیگیری تبدیل کن.</p></div></div>
+ <div class="two-col"><div class="panel"><h2>پروژه جدید</h2><label>عنوان<input id="projectTitle" placeholder="نام پروژه"></label><label>توضیح<textarea id="projectDesc" rows="3"></textarea></label><div class="form-actions"><button class="btn primary" id="addProjectBtn">افزودن پروژه</button></div><div id="projectList"></div></div><div class="panel"><h2>وظیفه جدید</h2><label>عنوان<input id="taskTitle" placeholder="کار بعدی چیست؟"></label><label>پروژه<select id="taskProject"></select></label><label>اولویت<select id="taskPriority"><option value="normal">عادی</option><option value="high">بالا</option><option value="urgent">فوری</option></select></label><button class="btn primary" id="addTaskBtn">ثبت وظیفه</button><div id="taskList"></div></div></div>
+</section>
+<!-- RESEARCH -->
+<section id="page-research" class="page hidden">
+ <div class="page-heading"><div><p class="eyebrow">RESEARCH DESK</p><h1>تحقیق و دانش</h1><p class="muted">یادداشت‌ها، فرضیه‌ها، پرسش‌ها و منابع را کنار هم نگه دار.</p></div><button class="btn primary" id="newNoteBtn">＋ یادداشت جدید</button></div>
+ <div class="two-col"><div class="panel"><label>جست‌وجو در دفتر تحقیق<input id="noteSearch" placeholder="واژه یا عبارت..."></label><div id="noteList"></div></div><div class="panel"><h2 id="noteFormTitle">یادداشت تازه</h2><input type="hidden" id="noteId"><label>عنوان<input id="noteTitle" placeholder="عنوان یادداشت"></label><label>متن<textarea id="noteBody" rows="11" placeholder="یافته‌ها، شواهد، لینک منبع و عدم‌قطعیت..."></textarea></label><label>برچسب‌ها<input id="noteTags" placeholder="تاریخ، یوتیوب، موسیقی..."></label><div class="form-actions"><button class="btn primary" id="saveNoteBtn">ذخیره یادداشت</button><button class="btn outline" id="clearNoteBtn">پاک‌کردن فرم</button><button class="btn danger" id="deleteNoteBtn">حذف</button></div></div></div>
+</section>
+<!-- CREATOR -->
+<section id="page-creator" class="page hidden">
+ <div class="page-heading"><div><p class="eyebrow">CREATOR STUDIO</p><h1>استودیوی YouTube</h1><p class="muted">جست‌وجوی ویدیو، نگهداری کانال‌ها و آماده‌سازی بسته انتشار.</p></div><a class="btn outline external" href="https://www.youtube.com" target="_blank" rel="noopener">بازکردن YouTube ↗</a></div>
+ <div class="panel"><div class="panel-head"><h2>جست‌وجوی YouTube</h2><span class="muted">برای نتایج داخل برنامه، API Key گوگل لازم است.</span></div><div class="search-row"><input id="youtubeQuery" placeholder="موضوع، نام کانال یا کلیدواژه..."><button class="btn primary" id="youtubeSearchBtn">جست‌وجو</button><button class="btn outline" id="youtubeOpenSearchBtn">جست‌وجو در سایت ↗</button></div><div id="youtubeResults" class="media-results empty-state">عبارت جست‌وجو را وارد کن.</div><details class="details"><summary>تنظیم API Key یوتیوب برای نمایش نتیجه داخل برنامه</summary><p class="muted">کلید فقط در حافظه موقت همین نشست نگهداری می‌شود و در پشتیبان ذخیره نمی‌شود. برای استفاده دائمی، کلید را فقط در backend خودت قرار بده.</p><input id="youtubeApiKey" type="password" placeholder="YouTube Data API Key"><button class="btn secondary" id="saveYoutubeKeyBtn">فعال‌سازی در این نشست</button><span id="youtubeKeyStatus" class="muted"></span></details></div>
+ <div class="two-col"><div class="panel"><h2>بسته محتوای ویدیویی</h2><label>موضوع یا ایده<input id="ytIdea" placeholder="مثلاً آموزش هوش مصنوعی از صفر"></label><label>عنوان پیشنهادی<input id="ytTitle" placeholder="عنوان ویدیو"></label><label>طرح سناریو<textarea id="ytScript" rows="6" placeholder="هوک، بخش‌های اصلی، پایان و فراخوان"></textarea></label><label>توضیحات ویدیو<textarea id="ytDescription" rows="3"></textarea></label><label>کلیدواژه‌ها و هشتگ‌ها<input id="ytTags" placeholder="کلیدواژه ۱، کلیدواژه ۲، #... "></label><button class="btn primary" id="saveYtPackBtn">ذخیره بسته انتشار</button><button class="btn outline" id="copyYtPackBtn">کپی همه متن‌ها</button></div><div class="panel"><h2>کانال‌های ذخیره‌شده</h2><label>نام کانال<input id="channelName" placeholder="نام کانال"></label><label>لینک کانال<input id="channelUrl" placeholder="https://www.youtube.com/@... "></label><button class="btn secondary" id="saveChannelBtn">ذخیره کانال</button><div id="channelList"></div><div class="divider"></div><h3>بسته‌های ذخیره‌شده</h3><div id="ytPackList"></div></div></div>
+</section>
+<!-- SOUNDCLOUD -->
+<section id="page-soundcloud" class="page hidden">
+ <div class="page-heading"><div><p class="eyebrow">MUSIC WORKSPACE</p><h1>استودیوی SoundCloud</h1><p class="muted">جست‌وجوی عمومی، پخش‌کننده تعبیه‌شده، آرشیو ترک و برنامه انتشار.</p></div><a class="btn outline external" href="https://soundcloud.com" target="_blank" rel="noopener">بازکردن SoundCloud ↗</a></div>
+ <div class="panel"><h2>جست‌وجوی SoundCloud</h2><div class="search-row"><input id="scQuery" placeholder="نام هنرمند، ترک یا سبک..."><button class="btn primary" id="scSearchBtn">جست‌وجو در SoundCloud ↗</button></div><p class="muted">جست‌وجوی عمومی از وب‌سایت SoundCloud باز می‌شود. جست‌وجوی API داخل برنامه نیازمند اپ ثبت‌شده و OAuth است؛ این اعتبارها را در مرورگر وارد نکن.</p></div>
+ <div class="two-col"><div class="panel"><h2>پخش‌کننده و ذخیره ترک</h2><label>لینک عمومی ترک یا پلی‌لیست<input id="scTrackUrl" placeholder="https://soundcloud.com/artist/track"></label><button class="btn secondary" id="scEmbedBtn">نمایش پخش‌کننده</button><div id="scPlayer" class="player-box empty-state">لینک عمومی ترک را وارد کن.</div><label>نام ترک / نسخه<input id="scTrackName" placeholder="نام ترک"></label><label>وضعیت انتشار<select id="scStatus"><option>ایده اولیه</option><option>در حال ضبط</option><option>میکس و مستر</option><option>آماده انتشار</option><option>منتشر شده</option></select></label><label>یادداشت<textarea id="scTrackNotes" rows="3"></textarea></label><button class="btn primary" id="saveScTrackBtn">ذخیره در آرشیو</button></div><div class="panel"><h2>آرشیو موسیقی</h2><div id="scTrackList"></div><div class="divider"></div><h3>چک‌لیست انتشار</h3><div id="releaseChecklist" class="check-list"></div></div></div>
+</section>
+<!-- LIBRARY -->
+<section id="page-library" class="page hidden">
+ <div class="page-heading"><div><p class="eyebrow">KNOWLEDGE BASE</p><h1>کتابخانه</h1><p class="muted">فایل‌ها را به‌صورت پیوند و مرجع دسته‌بندی کن؛ داده‌های متنی قابل جست‌وجو هستند.</p></div></div>
+ <div class="panel"><div class="search-row"><input id="libraryTitle" placeholder="عنوان فایل یا منبع"><input id="libraryUrl" placeholder="لینک فایل یا منبع"><button class="btn primary" id="addLibraryBtn">افزودن مرجع</button></div><div id="libraryList"></div></div>
+</section>
+<!-- SETTINGS -->
+<section id="page-settings" class="page hidden">
+ <div class="page-heading"><div><p class="eyebrow">SYSTEM</p><h1>تنظیمات و سلامت برنامه</h1><p class="muted">اتصالات را بررسی کن، از داده‌ها نسخه پشتیبان بگیر و مشکلات را عیب‌یابی کن.</p></div><button class="btn primary" id="runDiagnosticsBtn">اجرای عیب‌یابی</button></div>
+ <div class="two-col"><div class="panel"><h2>اتصال به سرور هوش مصنوعی</h2><p class="muted">روش امن پیشنهادی: backend را روی سرور خودت اجرا کن و آدرس HTTPS آن را اینجا قرار بده.</p><label>آدرس Backend<input id="backendUrl" placeholder="https://your-server.example.com"></label><button class="btn secondary" id="saveBackendBtn">ذخیره آدرس</button><label>توکن دسترسی Backend<input id="backendAccessToken" type="password" autocomplete="off" placeholder="توکن KEYAI_ACCESS_TOKEN که روی سرور ساخته‌ای"></label><button class="btn secondary" id="saveBackendTokenBtn">فعال‌سازی توکن برای این نشست</button><button class="btn outline" id="checkBackendBtn">بررسی اتصال</button><div id="backendStatus" class="status-line"></div><div class="divider"></div><h3>مدل‌های سمت سرور</h3><div id="backendProviders" class="check-list"></div></div>
+ <div class="panel"><h2>مدیریت سرویس‌ها و مدل‌ها</h2><p class="muted">مدل‌ها را دستی اضافه کن یا از فهرست پویای OpenRouter انتخاب کن.</p><div class="divider"></div><h3>کاتالوگ زنده مدل‌ها</h3><div class="search-row"><input id="openRouterCatalogQuery" placeholder="مثلاً Claude، Gemini، DeepSeek یا free"><button class="btn secondary" id="loadModelsBtn">جست‌وجوی مدل‌ها</button></div><div id="modelCatalogStatus" class="status-line muted">کاتالوگ زنده OpenRouter؛ مدل‌های متنی مناسب گفت‌وگو.</div><div id="modelCatalogResults" class="list-compact"><div class="empty-state">برای دریافت فهرست مدل‌ها، جست‌وجو را بزن. فهرست به‌صورت صفحه‌ای بارگذاری می‌شود.</div></div><button class="btn outline full hidden" id="loadMoreModelsBtn">بارگذاری ۱۰۰ مدل بعدی</button><div class="divider"></div><p class="muted">افزودن دستی یا انتخاب شناسه دقیق مدل:</p><label>ارائه‌دهنده<select id="providerType"><option value="openai">OpenAI / ChatGPT</option><option value="anthropic">Anthropic / Claude</option><option value="gemini">Google / Gemini</option><option value="xai">xAI / Grok</option><option value="deepseek">DeepSeek</option><option value="mistral">Mistral</option><option value="openrouter">OpenRouter</option><option value="custom">سازگار با OpenAI</option></select></label><label>نام نمایشی<input id="providerName" placeholder="مثلاً Claude پژوهشگر"></label><label>Model ID<input id="providerModel" placeholder="شناسه دقیق مدل"></label><label>API Key مستقیم (فقط تست نشست)<input id="providerKey" type="password" placeholder="در حافظه موقت نشست باقی می‌ماند"></label><label>Endpoint سفارشی (اختیاری)<input id="providerEndpoint" placeholder="برای مدل سفارشی"></label><button class="btn primary" id="addProviderBtn">افزودن مدل</button><div id="providerList" class="list-compact"></div><p class="warning">هشدار: کلید API را در دستگاه مشترک وارد نکن. برای نسخه عمومی و امن فقط از backend استفاده کن.</p></div></div>
+ <div class="two-col"><div class="panel"><h2>پشتیبان‌گیری</h2><p class="muted">دستیارها، گفتگوها، پروژه‌ها، یادداشت‌ها و آرشیو محتوا در فایل JSON قرار می‌گیرند؛ API Keyها صادر نمی‌شوند.</p><div class="form-actions"><button class="btn primary" id="exportBtn">دانلود پشتیبان JSON</button><label class="file-button">بازیابی فایل JSON<input type="file" id="importFile" accept=".json,application/json"></label></div><button class="btn danger" id="resetBtn">حذف همه داده‌های محلی</button></div><div class="panel"><h2>گزارش عیب‌یابی</h2><div id="diagnostics" class="health-list">برای بررسی، دکمه عیب‌یابی را بزن.</div></div></div>
+</section>
+</main>
+</div>
+<!-- modal search -->
+<div class="modal-backdrop hidden" id="searchModal"><div class="modal"><div class="panel-head"><h2>جست‌وجوی سراسری</h2><button class="icon-btn" data-close="searchModal">×</button></div><input id="globalSearchInput" placeholder="در همه دستیارها، پروژه‌ها، گفتگوها، یادداشت‌ها و محتوا جست‌وجو کن..."><div id="globalSearchResults" class="search-results"></div></div></div>
+<!-- modal provider helper -->
+<div class="modal-backdrop hidden" id="providerHelpModal"><div class="modal"><div class="panel-head"><h2>افزودن هوش مصنوعی</h2><button class="icon-btn" data-close="providerHelpModal">×</button></div><p class="muted">مدل را در تنظیمات اضافه کن. برای اتصال واقعی، یا API Key مستقیم تستی وارد کن یا backend را راه‌اندازی کن.</p><button class="btn primary full" data-goto="settings">رفتن به تنظیمات سرویس‌ها</button></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const STORE_KEY = 'keyai_v40_workspace';
+  const LEGACY_KEYS = ['keyai_v31_data', 'keyai_v3_data', 'keyai_v2_data'];
+  const SESSION = { apiKeys: Object.create(null), youtubeKey: '', installPrompt: null };
+  const CATALOG = {
+    openai: { label: 'OpenAI / ChatGPT', endpoint: 'https://api.openai.com/v1/chat/completions', type: 'openai' },
+    anthropic: { label: 'Anthropic / Claude', endpoint: 'https://api.anthropic.com/v1/messages', type: 'anthropic' },
+    gemini: { label: 'Google / Gemini', endpoint: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', type: 'openai' },
+    xai: { label: 'xAI / Grok', endpoint: 'https://api.x.ai/v1/chat/completions', type: 'openai' },
+    deepseek: { label: 'DeepSeek', endpoint: 'https://api.deepseek.com/chat/completions', type: 'openai' },
+    mistral: { label: 'Mistral', endpoint: 'https://api.mistral.ai/v1/chat/completions', type: 'openai' },
+    openrouter: { label: 'OpenRouter', endpoint: 'https://openrouter.ai/api/v1/chat/completions', type: 'openai' },
+    custom: { label: 'سازگار با OpenAI', endpoint: '', type: 'openai' }
+  };
+
+  function emptyDB() {
+    return { version: 4, agents: [], chats: {}, memories: {}, providers: [], projects: [], tasks: [], notes: [], youtube: { channels: [], packs: [] }, soundcloud: { tracks: [], checklist: {} }, library: [], settings: { backendUrl: '' } };
+  }
+
+  function normalizeDB(raw) {
+    const d = emptyDB();
+    if (!raw || typeof raw !== 'object') return d;
+    for (const key of ['agents', 'providers', 'projects', 'tasks', 'notes', 'library']) {
+      if (Array.isArray(raw[key])) d[key] = raw[key];
+    }
+    for (const key of ['chats', 'memories']) {
+      if (raw[key] && typeof raw[key] === 'object' && !Array.isArray(raw[key])) d[key] = raw[key];
+    }
+    if (raw.youtube && typeof raw.youtube === 'object') {
+      d.youtube.channels = Array.isArray(raw.youtube.channels) ? raw.youtube.channels : [];
+      d.youtube.packs = Array.isArray(raw.youtube.packs) ? raw.youtube.packs : [];
+    }
+    if (raw.soundcloud && typeof raw.soundcloud === 'object') {
+      d.soundcloud.tracks = Array.isArray(raw.soundcloud.tracks) ? raw.soundcloud.tracks : [];
+      d.soundcloud.checklist = raw.soundcloud.checklist && typeof raw.soundcloud.checklist === 'object' ? raw.soundcloud.checklist : {};
+    }
+    if (raw.settings && typeof raw.settings === 'object') d.settings = { ...d.settings, ...raw.settings };
+    const legacyTypeMap = { claude: 'anthropic', grok: 'xai', google: 'gemini', chatgpt: 'openai' };
+    d.providers = d.providers.map((p) => {
+      const type = legacyTypeMap[p.type] || p.type || 'custom';
+      return { ...p, id: p.id || uid('provider'), type, apiType: p.apiType || p.kind || CATALOG[type]?.type || 'openai', endpoint: p.endpoint || CATALOG[type]?.endpoint || '' };
+    }).filter((p) => p.id && p.model && p.endpoint);
+    d.version = 4;
+    return d;
+  }
+
+  function loadDB() {
+    try {
+      const current = localStorage.getItem(STORE_KEY);
+      if (current) return normalizeDB(JSON.parse(current));
+      for (const key of LEGACY_KEYS) {
+        const legacy = localStorage.getItem(key);
+        if (!legacy) continue;
+        const migrated = normalizeDB(JSON.parse(legacy));
+        localStorage.setItem(STORE_KEY, JSON.stringify(migrated));
+        return migrated;
+      }
+    } catch (err) {
+      console.error('Workspace load failed:', err);
+      showToast('خواندن اطلاعات قبلی ممکن نشد؛ فضای کاری تازه ساخته شد.');
+    }
+    return emptyDB();
+  }
+
+  let db = loadDB();
+  let toastTimer = null;
+  let lastComparison = null;
+  let modelCatalogOffset = 0;
+  const MODEL_CATALOG_PAGE_SIZE = 100;
+
+  function uid(prefix = 'id') {
+    return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+  }
+  function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  }
+  function saveDB() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(db));
+      renderAll();
+      return true;
+    } catch (err) {
+      console.error('Workspace save failed:', err);
+      showToast('ذخیره‌سازی ناموفق بود. احتمالاً فضای مرورگر پر شده است.');
+      return false;
+    }
+  }
+  function showToast(text) {
+    const el = $('toast');
+    if (!el) return;
+    el.textContent = text;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+  }
+  function openPage(page) {
+    document.querySelectorAll('.page').forEach((el) => el.classList.toggle('hidden', el.id !== `page-${page}`));
+    document.querySelectorAll('.nav-item').forEach((el) => el.classList.toggle('active', el.dataset.page === page));
+    if (page === 'chat') renderChat();
+    if (page === 'agents') renderAgents();
+    if (page === 'projects') renderProjects();
+    if (page === 'research') renderNotes();
+    if (page === 'creator') renderYoutubeWorkspace();
+    if (page === 'soundcloud') renderSoundCloud();
+    if (page === 'settings') renderSettings();
+  }
+  function backendHeaders(extra = {}) {
+    const headers = { ...extra };
+    if (SESSION.backendToken) headers.Authorization = `Bearer ${SESSION.backendToken}`;
+    return headers;
+  }
+  function getAgent(id) { return db.agents.find((x) => x.id === id) || null; }
+  function getActiveAgent() { return getAgent($('chatAgentSelect').value) || db.agents[0] || null; }
+  function addDefaultAgent() {
+    if (db.agents.length) return;
+    const a = {
+      id: uid('agent'), name: 'KEY AI | دستیار اصلی', role: 'دستیار عمومی برای تحقیق، برنامه‌ریزی و حل مسئله',
+      skills: 'تحقیق، تحلیل، برنامه‌نویسی، تولید محتوا، مدیریت پروژه',
+      style: 'دقیق، منتقد، روشن و مستند؛ واقعیت را از فرضیه جدا کن.',
+      prompt: 'پیش از پاسخ مسئله و هدف را روشن کن. فرضیات پنهان را بررسی کن. ادعاهای نیازمند اطلاعات تازه را راستی‌آزمایی کن. پاسخ عملی و مرحله‌به‌مرحله بده و محدودیت‌ها را صادقانه بیان کن.',
+      limits: 'منبع، قابلیت، نتیجه آزمایش یا اتصال انجام‌نشده را جعل نکن.'
+    };
+    db.agents.push(a);
+    db.memories[a.id] = [];
+  }
+  addDefaultAgent();
+
+  // Generic navigation and controls.
+  document.querySelectorAll('.nav-item').forEach((el) => el.addEventListener('click', () => openPage(el.dataset.page)));
+  document.querySelectorAll('[data-goto]').forEach((el) => el.addEventListener('click', () => openPage(el.dataset.goto)));
+  document.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', () => $(el.dataset.close).classList.add('hidden')));
+  $('globalSearchBtn').addEventListener('click', openSearch);
+  $('manageProvidersBtn').addEventListener('click', () => openPage('settings'));
+  $('globalSearchInput').addEventListener('input', renderGlobalSearch);
+  $('globalSearchInput').addEventListener('keydown', (e) => { if (e.key === 'Escape') $('searchModal').classList.add('hidden'); });
+
+  function renderAll() {
+    renderDashboard(); renderChat(); renderAgents(); renderProjects(); renderNotes();
+    renderYoutubeWorkspace(); renderSoundCloud(); renderLibrary(); renderSettings();
+  }
+  function renderDashboard() {
+    $('statAgents').textContent = db.agents.length;
+    $('statMessages').textContent = Object.values(db.chats).reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0);
+    $('statProjects').textContent = db.projects.length;
+    $('statNotes').textContent = db.notes.length;
+    const backend = db.settings.backendUrl ? 'آدرس backend ثبت شده' : 'backend تنظیم نشده';
+    $('dashboardHealth').innerHTML = [
+      ['ذخیره‌سازی محلی', 'فعال', 'ok'],
+      ['دستیار پیش‌فرض', db.agents.length ? 'آماده' : 'نیازمند ساخت', db.agents.length ? 'ok' : 'bad'],
+      ['سرور مدل‌ها', backend, db.settings.backendUrl ? 'ok' : 'warning'],
+      ['اتصال اینترنت', navigator.onLine ? 'متصل' : 'آفلاین', navigator.onLine ? 'ok' : 'bad']
+    ].map(([k, v, c]) => `<div class="health-row"><span>${k}</span><b class="${c}">${v}</b></div>`).join('');
+    const openTasks = db.tasks.filter((t) => !t.done).slice(0, 6);
+    $('recentTasks').innerHTML = openTasks.length ? openTasks.map((t) => `<div class="task-row"><span class="tag">${escapeHTML(t.priority || 'عادی')}</span><span>${escapeHTML(t.title)}</span></div>`).join('') : 'هنوز وظیفه بازی ثبت نشده است.';
+  }
+  function renderChatSelectors() {
+    const agentSelect = $('chatAgentSelect');
+    const previousAgent = agentSelect.value;
+    agentSelect.innerHTML = db.agents.map((a) => `<option value="${escapeHTML(a.id)}">${escapeHTML(a.name)}</option>`).join('');
+    if (db.agents.some((a) => a.id === previousAgent)) agentSelect.value = previousAgent;
+    const providerSelect = $('chatProviderSelect');
+    const previousProvider = providerSelect.value;
+    providerSelect.innerHTML = db.providers.map((p) => `<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)} · ${escapeHTML(p.model)}</option>`).join('');
+    if (db.providers.some((p) => p.id === previousProvider)) providerSelect.value = previousProvider;
+    if (!db.providers.length) providerSelect.innerHTML = '<option value="">ابتدا مدل اضافه کن</option>';
+    renderCompareSelector();
+    const a = getActiveAgent();
+    $('activeAgentSummary').textContent = a ? `${a.name} | ${a.role || 'بدون شرح نقش'}` : 'دستیار انتخاب نشده';
+    $('chatStatus').textContent = db.providers.length ? 'مدل ثبت شده است؛ برای استفاده، اتصال مستقیم یا backend را تنظیم کن.' : 'هنوز مدلی اضافه نشده است. از تنظیمات، سرویس + مدل را اضافه کن.';
+  }
+  function renderCompareSelector() {
+    $('compareProviders').innerHTML = db.providers.length ? db.providers.map((p, i) => `<label class="check-item"><input type="checkbox" class="compare-check" value="${escapeHTML(p.id)}" ${i < 2 ? 'checked' : ''}> ${escapeHTML(p.name)} <small>(${escapeHTML(p.model)})</small></label>`).join('') : '<span class="muted">مدلی اضافه نشده است.</span>';
+  }
+  function agentSystemPrompt(agent) {
+    const memories = db.memories[agent.id] || [];
+    return [
+      `نام: ${agent.name}`, `نقش: ${agent.role || ''}`, `تخصص‌ها: ${agent.skills || ''}`,
+      `سبک پاسخ: ${agent.style || ''}`, `دستورالعمل: ${agent.prompt || ''}`, `محدودیت‌ها: ${agent.limits || ''}`,
+      'حافظه اختصاصی:', ...memories.map((m) => `- ${m.text}`)
+    ].join('\n');
+  }
+  function renderChat() {
+    renderChatSelectors();
+    const a = getActiveAgent();
+    if (!a) { $('chatLog').innerHTML = '<div class="empty-state">ابتدا دستیار بساز.</div>'; return; }
+    const messages = db.chats[a.id] || [];
+    $('chatLog').innerHTML = messages.length ? messages.map((m) => `<div class="message ${m.role === 'user' ? 'user' : 'assistant'} ${m.error ? 'error' : ''}"><span class="meta">${m.role === 'user' ? 'شما' : escapeHTML(m.providerName || a.name)} · ${formatDate(m.time)}</span>${escapeHTML(m.text)}</div>`).join('') : '<div class="empty-state">هنوز پیامی ثبت نشده است. پرسشت را بنویس.</div>';
+    $('chatLog').scrollTop = $('chatLog').scrollHeight;
+  }
+  function formatDate(time) {
+    if (!time) return '';
+    try { return new Date(time).toLocaleString('fa-IR', { dateStyle: 'short', timeStyle: 'short' }); } catch { return ''; }
+  }
+  function appendMessage(agentId, message) {
+    db.chats[agentId] ||= [];
+    db.chats[agentId].push({ ...message, id: uid('msg'), time: Date.now() });
+    // Keep local history bounded for storage and mobile performance.
+    if (db.chats[agentId].length > 300) db.chats[agentId] = db.chats[agentId].slice(-300);
+    saveDB();
+  }
+  async function requestModel(provider, system, messages) {
+    const backend = db.settings.backendUrl.replace(/\/$/, '');
+    if (backend) {
+      const response = await fetch(`${backend}/api/chat`, {
+        method: 'POST', headers: backendHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ provider: ({ claude: 'anthropic', grok: 'xai', google: 'gemini', chatgpt: 'openai' }[provider.type] || provider.type), model: provider.model, endpoint: provider.endpoint || undefined, system, messages })
+      });
+      const data = await parseResponse(response);
+      return data.text || data.content || 'پاسخ خالی دریافت شد.';
+    }
+    const key = SESSION.apiKeys[provider.id];
+    if (!key) throw new Error('کلید API این مدل فقط تا پایان نشست نگهداری می‌شود؛ دوباره آن را در تنظیمات وارد کن یا backend را تنظیم کن.');
+    const type = provider.apiType || provider.kind || CATALOG[provider.type]?.type || 'openai';
+    const endpoint = provider.endpoint || CATALOG[provider.type]?.endpoint;
+    if (!endpoint) throw new Error('آدرس API این مدل مشخص نیست.');
+    if (type === 'anthropic') {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+        body: JSON.stringify({ model: provider.model, max_tokens: 1800, system, messages: messages.map((m) => ({ role: m.role, content: m.content })) })
+      });
+      const data = await parseResponse(response);
+      return (data.content || []).filter((x) => x.type === 'text').map((x) => x.text).join('\n') || 'پاسخ متنی دریافت نشد.';
+    }
+    const response = await fetch(endpoint, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+      body: JSON.stringify({ model: provider.model, messages: [{ role: 'system', content: system }, ...messages], temperature: 0.4 })
+    });
+    const data = await parseResponse(response);
+    return data.choices?.[0]?.message?.content || data.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || data.text || 'پاسخ متنی دریافت نشد.';
+  }
+  async function parseResponse(response) {
+    let data;
+    try { data = await response.json(); } catch { throw new Error(`پاسخ سرور قابل‌خواندن نیست (HTTP ${response.status}).`); }
+    if (!response.ok) {
+      const detail = data?.error?.message || data?.error || data?.message || `HTTP ${response.status}`;
+      throw new Error(String(detail).slice(0, 500));
+    }
+    return data;
+  }
+  function chatPayload(agentId, newText) {
+    const prior = (db.chats[agentId] || []).filter((m) => !m.error).slice(-18).map((m) => ({ role: m.role, content: m.text }));
+    prior.push({ role: 'user', content: newText });
+    return prior;
+  }
+  async function sendChat() {
+    const agent = getActiveAgent();
+    const provider = db.providers.find((p) => p.id === $('chatProviderSelect').value);
+    const text = $('chatInput').value.trim();
+    if (!agent) return showToast('دستیار در دسترس نیست.');
+    if (!text) return showToast('اول پیام را بنویس.');
+    if (!provider) return showToast('از بخش تنظیمات یک مدل اضافه کن.');
+    $('sendChatBtn').disabled = true;
+    const messagesForRequest = chatPayload(agent.id, text);
+    $('chatInput').value = '';
+    appendMessage(agent.id, { role: 'user', text });
+    $('chatStatus').textContent = `در حال اتصال به ${provider.name}...`;
+    try {
+      const answer = await requestModel(provider, agentSystemPrompt(agent), messagesForRequest);
+      appendMessage(agent.id, { role: 'assistant', text: answer, providerName: provider.name });
+      $('chatStatus').textContent = 'پاسخ دریافت شد.';
+    } catch (err) {
+      appendMessage(agent.id, { role: 'assistant', text: `خطا: ${err.message}\n\nراهنما: آدرس backend، کلید API، شناسه مدل، دسترسی شبکه و محدودیت CORS را بررسی کن.`, providerName: provider.name, error: true });
+      $('chatStatus').textContent = 'اتصال ناموفق بود؛ جزئیات خطا در گفتگو ثبت شد.';
+    } finally { $('sendChatBtn').disabled = false; }
+  }
+  $('sendChatBtn').addEventListener('click', sendChat);
+  $('chatInput').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) sendChat(); });
+  $('chatAgentSelect').addEventListener('change', renderChat);
+  $('chatProviderSelect').addEventListener('change', renderChat);
+  $('copyAgentPromptBtn').addEventListener('click', async () => {
+    const a = getActiveAgent(); if (!a) return;
+    await copyText(agentSystemPrompt(a));
+  });
+  $('compareBtn').addEventListener('click', runComparison);
+  $('synthesizeBtn').addEventListener('click', synthesizeComparison);
+  async function synthesizeComparison() {
+    if (!lastComparison) return showToast('ابتدا مقایسه چند مدل را اجرا کن.');
+    const provider = db.providers.find((p) => p.id === $('chatProviderSelect').value);
+    const agent = getAgent(lastComparison.agentId);
+    if (!provider || !agent) return showToast('مدل ترکیب‌کننده را انتخاب کن.');
+    const source = lastComparison.responses.map((r, i) => `پاسخ ${i + 1} از ${r.name}:\n${r.text}`).join('\n\n');
+    const prompt = `پرسش اصلی: ${lastComparison.question}\n\n${source}\n\nپاسخ‌ها را نقادانه بررسی کن. نقاط توافق و اختلاف را جدا کن، خطاهای احتمالی و ادعاهای بی‌منبع را مشخص کن، سپس یک پاسخ نهایی متعادل با درجه اطمینان ارائه بده.`;
+    $('synthesizeBtn').disabled = true; $('synthesisResult').textContent = 'در حال ترکیب پاسخ‌ها...';
+    try {
+      const answer = await requestModel(provider, agentSystemPrompt(agent) + '\nنقش تکمیلی: داور بی‌طرف و ترکیب‌کننده پاسخ چند مدل.', [{ role: 'user', content: prompt }]);
+      $('synthesisResult').textContent = answer;
+      appendMessage(agent.id, { role: 'assistant', text: answer, providerName: `داوری چندمدلی · ${provider.name}` });
+    } catch (err) { $('synthesisResult').textContent = `خطا در ترکیب: ${err.message}`; }
+    finally { $('synthesizeBtn').disabled = false; }
+  }
+  async function runComparison() {
+    const agent = getActiveAgent();
+    const text = $('chatInput').value.trim();
+    if (!agent || !text) return showToast('دستیار و پرسش را مشخص کن. پرسش را در کادر گفتگو بنویس.');
+    const selectedIds = [...document.querySelectorAll('.compare-check:checked')].map((el) => el.value).slice(0, 4);
+    if (selectedIds.length < 2) return showToast('حداقل دو مدل را انتخاب کن. حداکثر چهار مدل هم‌زمان اجرا می‌شوند.');
+    const providers = selectedIds.map((id) => db.providers.find((p) => p.id === id)).filter(Boolean);
+    $('compareBtn').disabled = true;
+    $('compareResults').classList.remove('hidden');
+    $('compareResults').innerHTML = providers.map((p) => `<article class="compare-card"><h3>${escapeHTML(p.name)}</h3><p>در حال دریافت پاسخ...</p></article>`).join('');
+    // Four parallel calls are a deliberate cap: thousands of model calls would be slower, costly and fragile.
+    const messages = chatPayload(agent.id, text);
+    const results = await Promise.allSettled(providers.map((p) => requestModel(p, agentSystemPrompt(agent), messages)));
+    $('compareResults').innerHTML = results.map((r, i) => `<article class="compare-card"><h3>${escapeHTML(providers[i].name)}</h3><p>${escapeHTML(r.status === 'fulfilled' ? r.value : `خطا: ${r.reason?.message || r.reason}`)}</p></article>`).join('');
+    lastComparison = { agentId: agent.id, question: text, responses: results.map((r, i) => ({ name: providers[i].name, text: r.status === 'fulfilled' ? r.value : `خطا: ${r.reason?.message || r.reason}` })) };
+    $('synthesisPanel').classList.remove('hidden');
+    $('synthesizeBtn').disabled = false;
+    $('compareBtn').disabled = false;
+  }
+
+  // AI Builder and memory.
+  function clearAgentForm() {
+    ['agentId', 'agentName', 'agentRole', 'agentSkills', 'agentStyle', 'agentPrompt', 'agentLimits', 'agentMemoryInput'].forEach((id) => $(id).value = '');
+    $('agentFormTitle').textContent = 'ساخت دستیار';
+  }
+  function renderAgents() {
+    $('agentCards').innerHTML = db.agents.map((a) => `<article class="agent-card"><h3>${escapeHTML(a.name)}</h3><p>${escapeHTML(a.role || 'بدون شرح نقش')}</p><div class="form-actions"><button class="btn outline" data-edit-agent="${escapeHTML(a.id)}">ویرایش</button><button class="btn secondary" data-chat-agent="${escapeHTML(a.id)}">گفت‌وگو</button></div></article>`).join('') || '<div class="empty-state">دستیار ثبت نشده است.</div>';
+    document.querySelectorAll('[data-edit-agent]').forEach((b) => b.addEventListener('click', () => editAgent(b.dataset.editAgent)));
+    document.querySelectorAll('[data-chat-agent]').forEach((b) => b.addEventListener('click', () => { $('chatAgentSelect').value = b.dataset.chatAgent; renderChat(); openPage('chat'); }));
+    renderAgentMemoryList();
+  }
+  function editAgent(id) {
+    const a = getAgent(id); if (!a) return;
+    $('agentFormTitle').textContent = 'ویرایش دستیار';
+    $('agentId').value = a.id; $('agentName').value = a.name; $('agentRole').value = a.role || '';
+    $('agentSkills').value = a.skills || ''; $('agentStyle').value = a.style || ''; $('agentPrompt').value = a.prompt || ''; $('agentLimits').value = a.limits || '';
+    renderAgentMemoryList();
+  }
+  $('newAgentBtn').addEventListener('click', clearAgentForm);
+  $('clearAgentBtn').addEventListener('click', clearAgentForm);
+  $('saveAgentBtn').addEventListener('click', () => {
+    const name = $('agentName').value.trim(); if (!name) return showToast('نام دستیار را وارد کن.');
+    const oldId = $('agentId').value;
+    const agent = { id: oldId || uid('agent'), name, role: $('agentRole').value.trim(), skills: $('agentSkills').value.trim(), style: $('agentStyle').value.trim(), prompt: $('agentPrompt').value.trim(), limits: $('agentLimits').value.trim() };
+    db.agents = oldId ? db.agents.map((a) => a.id === oldId ? agent : a) : [...db.agents, agent];
+    db.memories[agent.id] ||= [];
+    saveDB(); $('agentId').value = agent.id; $('agentFormTitle').textContent = 'ویرایش دستیار'; showToast('دستیار ذخیره شد.');
+  });
+  $('deleteAgentBtn').addEventListener('click', () => {
+    const id = $('agentId').value; if (!id) return showToast('ابتدا دستیار را انتخاب کن.');
+    if (db.agents.length <= 1) return showToast('حداقل یک دستیار باید باقی بماند.');
+    if (!confirm('این دستیار، حافظه و گفتگوهایش حذف شود؟')) return;
+    db.agents = db.agents.filter((a) => a.id !== id); delete db.memories[id]; delete db.chats[id];
+    clearAgentForm(); saveDB();
+  });
+  $('addAgentMemoryBtn').addEventListener('click', () => {
+    const id = $('agentId').value; const text = $('agentMemoryInput').value.trim();
+    if (!id) return showToast('ابتدا دستیار را ذخیره و انتخاب کن.');
+    if (!text) return showToast('متن حافظه خالی است.');
+    db.memories[id] ||= []; db.memories[id].push({ id: uid('mem'), text }); $('agentMemoryInput').value = ''; saveDB();
+  });
+  function renderAgentMemoryList() {
+    const id = $('agentId').value; const memories = db.memories[id] || [];
+    $('agentMemoryList').innerHTML = memories.map((m) => `<div class="memory-row">${escapeHTML(m.text)} <button class="text-btn" data-del-memory="${escapeHTML(m.id)}">حذف</button></div>`).join('');
+    document.querySelectorAll('[data-del-memory]').forEach((b) => b.addEventListener('click', () => { db.memories[id] = (db.memories[id] || []).filter((m) => m.id !== b.dataset.delMemory); saveDB(); }));
+  }
+
+  // Projects and tasks.
+  function renderProjects() {
+    $('projectList').innerHTML = db.projects.map((p) => `<div class="list-card"><b>${escapeHTML(p.title)}</b><p class="muted">${escapeHTML(p.description || '')}</p><button class="text-btn" data-del-project="${escapeHTML(p.id)}">حذف پروژه</button></div>`).join('') || '<div class="empty-state">هنوز پروژه‌ای ثبت نشده است.</div>';
+    $('taskProject').innerHTML = '<option value="">بدون پروژه</option>' + db.projects.map((p) => `<option value="${escapeHTML(p.id)}">${escapeHTML(p.title)}</option>`).join('');
+    $('taskList').innerHTML = db.tasks.map((t) => `<div class="task-row"><input type="checkbox" data-task-done="${escapeHTML(t.id)}" ${t.done ? 'checked' : ''}><span class="tag">${escapeHTML(t.priority)}</span><span>${escapeHTML(t.title)}</span><button class="text-btn" data-del-task="${escapeHTML(t.id)}">×</button></div>`).join('') || '<div class="empty-state">وظیفه‌ای وجود ندارد.</div>';
+    document.querySelectorAll('[data-del-project]').forEach((b) => b.addEventListener('click', () => { db.projects = db.projects.filter((p) => p.id !== b.dataset.delProject); saveDB(); }));
+    document.querySelectorAll('[data-task-done]').forEach((b) => b.addEventListener('change', () => { const t = db.tasks.find((x) => x.id === b.dataset.taskDone); if (t) t.done = b.checked; saveDB(); }));
+    document.querySelectorAll('[data-del-task]').forEach((b) => b.addEventListener('click', () => { db.tasks = db.tasks.filter((t) => t.id !== b.dataset.delTask); saveDB(); }));
+  }
+  $('addProjectBtn').addEventListener('click', () => {
+    const title = $('projectTitle').value.trim(); if (!title) return showToast('عنوان پروژه را وارد کن.');
+    db.projects.push({ id: uid('project'), title, description: $('projectDesc').value.trim(), created: Date.now() }); $('projectTitle').value = ''; $('projectDesc').value = ''; saveDB();
+  });
+  $('addTaskBtn').addEventListener('click', () => {
+    const title = $('taskTitle').value.trim(); if (!title) return showToast('عنوان وظیفه را وارد کن.');
+    db.tasks.push({ id: uid('task'), title, projectId: $('taskProject').value, priority: $('taskPriority').value, done: false, created: Date.now() }); $('taskTitle').value = ''; saveDB();
+  });
+
+  // Research notes and internal search.
+  function clearNoteForm() { ['noteId', 'noteTitle', 'noteBody', 'noteTags'].forEach((id) => $(id).value = ''); $('noteFormTitle').textContent = 'یادداشت تازه'; }
+  function renderNotes() {
+    const q = $('noteSearch').value.trim().toLocaleLowerCase('fa');
+    const notes = db.notes.filter((n) => !q || `${n.title} ${n.body} ${n.tags}`.toLocaleLowerCase('fa').includes(q));
+    $('noteList').innerHTML = notes.map((n) => `<div class="note-row"><b>${escapeHTML(n.title)}</b><p class="muted">${escapeHTML((n.body || '').slice(0, 150))}</p><div class="form-actions"><button class="btn outline" data-edit-note="${escapeHTML(n.id)}">ویرایش</button></div></div>`).join('') || '<div class="empty-state">یادداشتی پیدا نشد.</div>';
+    document.querySelectorAll('[data-edit-note]').forEach((b) => b.addEventListener('click', () => editNote(b.dataset.editNote)));
+  }
+  function editNote(id) {
+    const n = db.notes.find((x) => x.id === id); if (!n) return;
+    $('noteId').value = n.id; $('noteTitle').value = n.title; $('noteBody').value = n.body; $('noteTags').value = n.tags || ''; $('noteFormTitle').textContent = 'ویرایش یادداشت';
+  }
+  $('noteSearch').addEventListener('input', renderNotes);
+  $('newNoteBtn').addEventListener('click', clearNoteForm); $('clearNoteBtn').addEventListener('click', clearNoteForm);
+  $('saveNoteBtn').addEventListener('click', () => {
+    const title = $('noteTitle').value.trim(); if (!title) return showToast('عنوان یادداشت را وارد کن.');
+    const id = $('noteId').value; const note = { id: id || uid('note'), title, body: $('noteBody').value, tags: $('noteTags').value, updated: Date.now() };
+    db.notes = id ? db.notes.map((n) => n.id === id ? note : n) : [note, ...db.notes]; saveDB(); clearNoteForm();
+  });
+  $('deleteNoteBtn').addEventListener('click', () => { const id = $('noteId').value; if (!id) return showToast('یادداشتی انتخاب نشده است.'); db.notes = db.notes.filter((n) => n.id !== id); saveDB(); clearNoteForm(); });
+
+  // YouTube workspace.
+  function renderYoutubeWorkspace() {
+    $('channelList').innerHTML = db.youtube.channels.map((c) => `<div class="list-card"><b>${escapeHTML(c.name)}</b><a href="${escapeHTML(safeHttpUrl(c.url))}" target="_blank" rel="noopener">بازکردن کانال ↗</a><button class="text-btn" data-del-channel="${escapeHTML(c.id)}">حذف</button></div>`).join('') || '<div class="empty-state">کانالی ذخیره نشده است.</div>';
+    $('ytPackList').innerHTML = db.youtube.packs.map((p) => `<div class="list-card"><b>${escapeHTML(p.title || p.idea)}</b><small class="muted">${formatDate(p.created)}</small><button class="text-btn" data-del-ytpack="${escapeHTML(p.id)}">حذف</button></div>`).join('') || '<div class="empty-state">بسته‌ای ذخیره نشده است.</div>';
+    document.querySelectorAll('[data-del-channel]').forEach((b) => b.addEventListener('click', () => { db.youtube.channels = db.youtube.channels.filter((c) => c.id !== b.dataset.delChannel); saveDB(); }));
+    document.querySelectorAll('[data-del-ytpack]').forEach((b) => b.addEventListener('click', () => { db.youtube.packs = db.youtube.packs.filter((p) => p.id !== b.dataset.delYtpack); saveDB(); }));
+  }
+  $('saveChannelBtn').addEventListener('click', () => {
+    const name = $('channelName').value.trim(), url = $('channelUrl').value.trim();
+    if (!name || !isHttpUrl(url)) return showToast('نام و لینک معتبر کانال را وارد کن.');
+    db.youtube.channels.push({ id: uid('channel'), name, url }); $('channelName').value = ''; $('channelUrl').value = ''; saveDB();
+  });
+  $('saveYtPackBtn').addEventListener('click', () => {
+    const idea = $('ytIdea').value.trim(); if (!idea) return showToast('موضوع یا ایده را بنویس.');
+    db.youtube.packs.unshift({ id: uid('ytpack'), idea, title: $('ytTitle').value, script: $('ytScript').value, description: $('ytDescription').value, tags: $('ytTags').value, created: Date.now() }); saveDB(); showToast('بسته انتشار ذخیره شد.');
+  });
+  $('copyYtPackBtn').addEventListener('click', () => copyText(['عنوان: ' + $('ytTitle').value, 'سناریو:\n' + $('ytScript').value, 'توضیحات:\n' + $('ytDescription').value, 'کلیدواژه‌ها: ' + $('ytTags').value].join('\n\n')));
+  $('saveYoutubeKeyBtn').addEventListener('click', () => { SESSION.youtubeKey = $('youtubeApiKey').value.trim(); $('youtubeKeyStatus').textContent = SESSION.youtubeKey ? 'کلید فقط برای همین نشست فعال شد.' : 'کلیدی وارد نشده است.'; });
+  $('youtubeOpenSearchBtn').addEventListener('click', () => openYoutubeSearch($('youtubeQuery').value));
+  $('youtubeSearchBtn').addEventListener('click', youtubeSearch);
+  $('youtubeQuery').addEventListener('keydown', (e) => { if (e.key === 'Enter') youtubeSearch(); });
+  function openYoutubeSearch(query) {
+    const q = String(query || '').trim(); if (!q) return showToast('عبارت جست‌وجو را وارد کن.');
+    window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`, '_blank', 'noopener');
+  }
+  async function youtubeSearch() {
+    const q = $('youtubeQuery').value.trim(); if (!q) return showToast('عبارت جست‌وجو را وارد کن.');
+    $('youtubeResults').textContent = 'در حال جست‌وجو...';
+    try {
+      let items;
+      const backend = db.settings.backendUrl.replace(/\/$/, '');
+      if (backend) {
+        const res = await fetch(`${backend}/api/youtube/search?q=${encodeURIComponent(q)}`, { headers: backendHeaders() });
+        const data = await parseResponse(res); items = data.items || [];
+      } else if (SESSION.youtubeKey) {
+        const url = new URL('https://www.googleapis.com/youtube/v3/search');
+        url.search = new URLSearchParams({ part: 'snippet', type: 'video', maxResults: '12', q, key: SESSION.youtubeKey });
+        const res = await fetch(url); const data = await parseResponse(res); items = data.items || [];
+      } else {
+        $('youtubeResults').innerHTML = `<div class="empty-state">برای نمایش نتایج درون برنامه، API Key یوتیوب را اضافه کن؛ یا جست‌وجو را در YouTube باز کن.</div>`;
+        openYoutubeSearch(q); return;
+      }
+      $('youtubeResults').innerHTML = items.length ? items.map((item) => {
+        const id = item.id?.videoId || item.videoId || item.id;
+        const s = item.snippet || {};
+        const thumb = safeHttpUrl(s.thumbnails?.medium?.url || s.thumbnails?.default?.url || '');
+        const link = `https://www.youtube.com/watch?v=${encodeURIComponent(id || '')}`;
+        return `<article class="media-card">${thumb ? `<img src="${escapeHTML(thumb)}" loading="lazy" alt="">` : '<div></div>'}<div><b>${escapeHTML(s.title || item.title || 'ویدیو')}</b><small>${escapeHTML(s.channelTitle || '')}</small><p class="muted">${escapeHTML((s.description || '').slice(0, 130))}</p><a href="${link}" target="_blank" rel="noopener">مشاهده در YouTube ↗</a></div></article>`;
+      }).join('') : '<div class="empty-state">نتیجه‌ای پیدا نشد.</div>';
+    } catch (err) {
+      $('youtubeResults').innerHTML = `<div class="empty-state bad">خطا در جست‌وجوی YouTube: ${escapeHTML(err.message)}<br>می‌توانی جست‌وجو را در سایت باز کنی.</div>`;
+    }
+  }
+
+  // SoundCloud link search and embeddable player; API search requires OAuth credentials on server.
+  $('scSearchBtn').addEventListener('click', soundCloudSearch);
+  async function soundCloudSearch() {
+    const q = $('scQuery').value.trim(); if (!q) return showToast('عبارت جست‌وجو را بنویس.');
+    const backend = db.settings.backendUrl.replace(/\/$/, '');
+    if (!backend) { window.open(`https://soundcloud.com/search?q=${encodeURIComponent(q)}`, '_blank', 'noopener'); return; }
+    $('scPlayer').classList.add('empty-state'); $('scPlayer').textContent = 'در حال جست‌وجوی ترک‌ها...';
+    try {
+      const response = await fetch(`${backend}/api/soundcloud/search?q=${encodeURIComponent(q)}`, { headers: backendHeaders() });
+      const data = await parseResponse(response);
+      const items = data.items || [];
+      $('scPlayer').classList.remove('empty-state');
+      $('scPlayer').innerHTML = items.length ? items.map((t) => {
+        const title = t.title || 'بدون عنوان'; const artist = t.user?.username || '';
+        const url = t.permalink_url || '';
+        return `<div class="list-card"><b>${escapeHTML(title)}</b><small class="muted">${escapeHTML(artist)}</small>${url ? `<a href="${escapeHTML(safeHttpUrl(url))}" target="_blank" rel="noopener">بازکردن ترک ↗</a><button class="text-btn" data-play-sc="${escapeHTML(url)}">پخش در برنامه</button>` : ''}</div>`;
+      }).join('') : '<div class="empty-state">نتیجه‌ای پیدا نشد.</div>';
+      document.querySelectorAll('[data-play-sc]').forEach((b) => b.addEventListener('click', () => { $('scTrackUrl').value = b.dataset.playSc; showSoundCloudPlayer(); }));
+    } catch (err) {
+      $('scPlayer').classList.add('empty-state'); $('scPlayer').textContent = `جست‌وجوی API ناموفق بود: ${err.message}. جست‌وجو در وب‌سایت باز می‌شود.`;
+      window.open(`https://soundcloud.com/search?q=${encodeURIComponent(q)}`, '_blank', 'noopener');
+    }
+  }
+  $('scEmbedBtn').addEventListener('click', showSoundCloudPlayer);
+  function showSoundCloudPlayer() {
+    const url = $('scTrackUrl').value.trim();
+    let parsed;
+    try { parsed = new URL(url); } catch { return showToast('لینک معتبر SoundCloud را وارد کن.'); }
+    if (parsed.protocol !== 'https:' || !/(^|\.)soundcloud\.com$/i.test(parsed.hostname)) return showToast('فقط لینک عمومی soundcloud.com قابل پخش است.');
+    const embed = `https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&color=%2363d5c3&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&visual=true`;
+    $('scPlayer').classList.remove('empty-state');
+    $('scPlayer').innerHTML = `<iframe title="SoundCloud player" allow="autoplay" loading="lazy" src="${embed}"></iframe>`;
+  }
+  $('saveScTrackBtn').addEventListener('click', () => {
+    const name = $('scTrackName').value.trim(); const url = $('scTrackUrl').value.trim();
+    if (!name) return showToast('نام ترک را وارد کن.');
+    if (url && !isSoundCloudUrl(url)) return showToast('لینک SoundCloud معتبر نیست.');
+    db.soundcloud.tracks.unshift({ id: uid('track'), name, url, status: $('scStatus').value, notes: $('scTrackNotes').value, created: Date.now() });
+    $('scTrackName').value = ''; $('scTrackNotes').value = ''; saveDB();
+  });
+  function renderSoundCloud() {
+    $('scTrackList').innerHTML = db.soundcloud.tracks.map((t) => `<div class="list-card"><b>${escapeHTML(t.name)}</b><span class="tag">${escapeHTML(t.status)}</span><p class="muted">${escapeHTML(t.notes || '')}</p>${t.url ? `<a href="${escapeHTML(safeHttpUrl(t.url))}" target="_blank" rel="noopener">بازکردن ترک ↗</a>` : ''}<button class="text-btn" data-del-track="${escapeHTML(t.id)}">حذف</button></div>`).join('') || '<div class="empty-state">ترکی ذخیره نشده است.</div>';
+    document.querySelectorAll('[data-del-track]').forEach((b) => b.addEventListener('click', () => { db.soundcloud.tracks = db.soundcloud.tracks.filter((t) => t.id !== b.dataset.delTrack); saveDB(); }));
+    const tasks = ['نسخه نهایی WAV/FLAC آماده است', 'میکس و مستر بررسی شده', 'کاور و متادیتا آماده است', 'عنوان، توضیح و تگ‌ها بررسی شده', 'لینک نهایی پس از انتشار ذخیره شده'];
+    $('releaseChecklist').innerHTML = tasks.map((t, i) => `<label class="check-item"><input type="checkbox" data-release-check="${i}" ${db.soundcloud.checklist[i] ? 'checked' : ''}> ${t}</label>`).join('');
+    document.querySelectorAll('[data-release-check]').forEach((el) => el.addEventListener('change', () => { db.soundcloud.checklist[el.dataset.releaseCheck] = el.checked; saveDB(); }));
+  }
+  function safeHttpUrl(value) { try { const u = new URL(value); return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : ''; } catch { return ''; } }
+  function isSoundCloudUrl(value) { try { const u = new URL(value); return u.protocol === 'https:' && /(^|\.)soundcloud\.com$/i.test(u.hostname); } catch { return false; } }
+  function isHttpUrl(value) { return !!safeHttpUrl(value); }
+
+  // Library.
+  function renderLibrary() {
+    $('libraryList').innerHTML = db.library.map((x) => `<div class="list-card"><b>${escapeHTML(x.title)}</b><a href="${escapeHTML(safeHttpUrl(x.url))}" target="_blank" rel="noopener">بازکردن منبع ↗</a><button class="text-btn" data-del-library="${escapeHTML(x.id)}">حذف</button></div>`).join('') || '<div class="empty-state">مرجعی ذخیره نشده است.</div>';
+    document.querySelectorAll('[data-del-library]').forEach((b) => b.addEventListener('click', () => { db.library = db.library.filter((x) => x.id !== b.dataset.delLibrary); saveDB(); }));
+  }
+  $('addLibraryBtn').addEventListener('click', () => {
+    const title = $('libraryTitle').value.trim(), url = $('libraryUrl').value.trim();
+    if (!title || !isHttpUrl(url)) return showToast('عنوان و لینک معتبر وارد کن.');
+    db.library.unshift({ id: uid('ref'), title, url, created: Date.now() }); $('libraryTitle').value = ''; $('libraryUrl').value = ''; saveDB();
+  });
+
+  // Provider management, session-only direct keys, and backend server.
+  $('loadModelsBtn').addEventListener('click', () => loadOpenRouterModels(false));
+  $('loadMoreModelsBtn').addEventListener('click', () => loadOpenRouterModels(true));
+  $('openRouterCatalogQuery').addEventListener('keydown', (e) => { if (e.key === 'Enter') loadOpenRouterModels(false); });
+  async function loadOpenRouterModels(append = false) {
+    const q = $('openRouterCatalogQuery').value.trim();
+    const offset = append ? modelCatalogOffset : 0;
+    if (!append) {
+      modelCatalogOffset = 0;
+      $('modelCatalogResults').innerHTML = '<div class="empty-state">در حال دریافت کاتالوگ مدل‌ها...</div>';
+      $('modelCatalogStatus').textContent = 'در حال اتصال به کاتالوگ زنده...';
+    }
+    $('loadModelsBtn').disabled = true;
+    $('loadMoreModelsBtn').disabled = true;
+    try {
+      const backend = db.settings.backendUrl.replace(/\/$/, '');
+      const params = new URLSearchParams({ q, limit: String(MODEL_CATALOG_PAGE_SIZE), offset: String(offset), output_modalities: 'text' });
+      const endpoint = backend
+        ? `${backend}/api/openrouter/models?${params}`
+        : `https://openrouter.ai/api/v1/models?${params}`;
+      const response = await fetch(endpoint, { headers: { Accept: 'application/json' } });
+      const data = await parseResponse(response);
+      const models = Array.isArray(data.data) ? data.data : (Array.isArray(data.models) ? data.models : []);
+      const rows = models.map((m) => {
+        const modelId = m.id || m.slug || '';
+        const modelName = m.name || m.display_name || modelId;
+        const context = m.context_length ? ` · ${Number(m.context_length).toLocaleString('en-US')} context` : '';
+        return `<div class="list-card"><span><b>${escapeHTML(modelName)}</b><small class="muted">${escapeHTML(modelId)}${context}</small></span><button class="btn outline" data-pick-model="${escapeHTML(modelId)}" data-model-name="${escapeHTML(modelName)}">انتخاب</button></div>`;
+      }).join('');
+      if (!append) $('modelCatalogResults').innerHTML = '';
+      if (rows) $('modelCatalogResults').insertAdjacentHTML('beforeend', rows);
+      if (!models.length && !append) $('modelCatalogResults').innerHTML = '<div class="empty-state">مدلی با این عبارت پیدا نشد. عبارت دیگری امتحان کن.</div>';
+      modelCatalogOffset = offset + models.length;
+      const total = Number.isFinite(Number(data.total_count)) ? Number(data.total_count) : null;
+      $('modelCatalogStatus').textContent = models.length
+        ? `نمایش ${modelCatalogOffset.toLocaleString('fa-IR')}${total ? ` از ${total.toLocaleString('fa-IR')} مدل` : ' مدل دریافت‌شده'} · هر بار حداکثر ۱۰۰ مدل`
+        : 'نتیجه بیشتری پیدا نشد.';
+      $('loadMoreModelsBtn').classList.toggle('hidden', models.length < MODEL_CATALOG_PAGE_SIZE);
+      $('loadMoreModelsBtn').textContent = 'بارگذاری ۱۰۰ مدل بعدی';
+      document.querySelectorAll('[data-pick-model]').forEach((b) => {
+        if (b.dataset.bound === '1') return;
+        b.dataset.bound = '1';
+        b.addEventListener('click', () => {
+          $('providerType').value = 'openrouter'; $('providerType').dispatchEvent(new Event('change'));
+          $('providerName').value = `OpenRouter · ${b.dataset.modelName}`;
+          $('providerModel').value = b.dataset.pickModel;
+          $('providerEndpoint').value = CATALOG.openrouter.endpoint;
+          $('providerModel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showToast('مدل انتخاب شد؛ برای استفاده، کلید OpenRouter یا Backend را تنظیم کن.');
+        });
+      });
+    } catch (err) {
+      if (!append) $('modelCatalogResults').innerHTML = `<div class="empty-state bad">دریافت کاتالوگ ناموفق بود: ${escapeHTML(err.message)}. اتصال اینترنت یا CORS را بررسی کن.</div>`;
+      $('modelCatalogStatus').textContent = 'بارگذاری کاتالوگ ناموفق بود.';
+      $('loadMoreModelsBtn').classList.add('hidden');
+    } finally {
+      $('loadModelsBtn').disabled = false;
+      $('loadMoreModelsBtn').disabled = false;
+    }
+  }
+
+  $('providerType').addEventListener('change', () => {
+    const type = $('providerType').value; $('providerEndpoint').value = CATALOG[type]?.endpoint || '';
+    $('providerName').value = CATALOG[type]?.label || 'مدل سفارشی';
+  });
+  $('providerType').dispatchEvent(new Event('change'));
+  $('addProviderBtn').addEventListener('click', () => {
+    const type = $('providerType').value, name = $('providerName').value.trim(), model = $('providerModel').value.trim();
+    const key = $('providerKey').value.trim(), endpoint = $('providerEndpoint').value.trim() || CATALOG[type]?.endpoint || '';
+    if (!name || !model) return showToast('نام نمایشی و شناسه مدل لازم است.');
+    if (!endpoint) return showToast('آدرس API را مشخص کن.');
+    const p = { id: uid('provider'), type, name, model, endpoint, apiType: CATALOG[type]?.type || 'openai' };
+    db.providers.push(p); if (key) SESSION.apiKeys[p.id] = key;
+    $('providerKey').value = ''; $('providerModel').value = ''; saveDB(); showToast('مدل اضافه شد؛ کلید در حافظه موقت نشست نگهداری می‌شود.');
+  });
+  function renderSettings() {
+    $('backendUrl').value = db.settings.backendUrl || '';
+    $('providerList').innerHTML = db.providers.map((p) => `<div class="list-card"><span><b>${escapeHTML(p.name)}</b><small class="muted"> · ${escapeHTML(p.model)} · ${SESSION.apiKeys[p.id] ? 'کلید نشست حاضر' : (db.settings.backendUrl ? 'قابل استفاده از backend' : 'کلید نشست لازم')}</small></span><button class="text-btn" data-del-provider="${escapeHTML(p.id)}">حذف</button></div>`).join('') || '<div class="empty-state">هنوز مدلی تعریف نشده است.</div>';
+    document.querySelectorAll('[data-del-provider]').forEach((b) => b.addEventListener('click', () => { db.providers = db.providers.filter((p) => p.id !== b.dataset.delProvider); delete SESSION.apiKeys[b.dataset.delProvider]; saveDB(); }));
+    $('backendProviders').innerHTML = db.providers.map((p) => `<label class="check-item"><input type="checkbox" checked disabled> ${escapeHTML(p.name)} · ${escapeHTML(p.model)}</label>`).join('') || '<span class="muted">ابتدا مدل اضافه کن.</span>';
+  }
+  $('saveBackendBtn').addEventListener('click', () => {
+    const url = $('backendUrl').value.trim();
+    if (url && !/^https?:\/\//i.test(url)) return showToast('آدرس باید با https:// یا http:// شروع شود.');
+    db.settings.backendUrl = url.replace(/\/$/, ''); saveDB(); showToast('آدرس backend ذخیره شد.');
+  });
+  $('saveBackendTokenBtn').addEventListener('click', () => {
+    SESSION.backendToken = $('backendAccessToken').value.trim();
+    showToast(SESSION.backendToken ? 'توکن فقط تا پایان این نشست فعال شد.' : 'توکنی فعال نشده است.');
+  });
+  $('checkBackendBtn').addEventListener('click', checkBackend);
+  async function checkBackend() {
+    const url = $('backendUrl').value.trim().replace(/\/$/, '');
+    if (!url) return $('backendStatus').textContent = 'آدرس backend وارد نشده است.';
+    $('backendStatus').textContent = 'در حال بررسی...';
+    try {
+      const response = await fetch(`${url}/api/health`, { headers: { Accept: 'application/json' } });
+      const data = await parseResponse(response);
+      $('backendStatus').innerHTML = `<span class="ok">اتصال برقرار است · ${escapeHTML(data.service || 'KEY AI Backend')}</span>`;
+      $('connectionBadge').textContent = 'سرور متصل'; $('connectionBadge').classList.remove('muted');
+    } catch (err) {
+      $('backendStatus').innerHTML = `<span class="bad">اتصال ناموفق: ${escapeHTML(err.message)}. آدرس، HTTPS و CORS را بررسی کن.</span>`;
+      $('connectionBadge').textContent = 'سرور قطع'; $('connectionBadge').classList.add('muted');
+    }
+  }
+  $('runDiagnosticsBtn').addEventListener('click', async () => {
+    const checks = [];
+    try { localStorage.setItem('__keyai_probe', '1'); localStorage.removeItem('__keyai_probe'); checks.push(['ذخیره‌سازی', 'فعال', 'ok']); } catch { checks.push(['ذخیره‌سازی', 'خطا', 'bad']); }
+    checks.push(['دستیار پیش‌فرض', db.agents.length ? 'فعال' : 'وجود ندارد', db.agents.length ? 'ok' : 'bad']);
+    checks.push(['جست‌وجوی داخلی', typeof renderGlobalSearch === 'function' ? 'بارگذاری شده' : 'خطا', 'ok']);
+    checks.push(['اینترنت دستگاه', navigator.onLine ? 'متصل' : 'آفلاین', navigator.onLine ? 'ok' : 'bad']);
+    checks.push(['مدل‌های تعریف‌شده', String(db.providers.length), db.providers.length ? 'ok' : 'warning']);
+    const backend = db.settings.backendUrl;
+    if (backend) {
+      try { const r = await fetch(`${backend}/api/health`); if (!r.ok) throw new Error(`HTTP ${r.status}`); checks.push(['Backend', 'پاسخ‌گو', 'ok']); }
+      catch (e) { checks.push(['Backend', e.message, 'bad']); }
+    } else checks.push(['Backend', 'تنظیم نشده', 'warning']);
+    $('diagnostics').innerHTML = checks.map(([a, b, c]) => `<div class="health-row"><span>${a}</span><b class="${c}">${escapeHTML(b)}</b></div>`).join('');
+  });
+
+  // Global search across all local workspace content.
+  function openSearch() { $('searchModal').classList.remove('hidden'); $('globalSearchInput').focus(); renderGlobalSearch(); }
+  function renderGlobalSearch() {
+    const q = $('globalSearchInput').value.trim().toLocaleLowerCase('fa');
+    if (!q) { $('globalSearchResults').innerHTML = '<div class="empty-state">برای جست‌وجو، عبارت وارد کن.</div>'; return; }
+    const hits = [];
+    const add = (kind, title, body, page, haystack) => { if ((haystack || `${title} ${body}`).toLocaleLowerCase('fa').includes(q)) hits.push({ kind, title, body, page }); };
+    db.agents.forEach((a) => add('دستیار', a.name, a.role, 'agents', `${a.name} ${a.role} ${a.skills} ${a.style} ${a.prompt} ${a.limits}`));
+    db.notes.forEach((n) => add('یادداشت', n.title, n.body, 'research', `${n.title} ${n.body} ${n.tags}`));
+    db.projects.forEach((p) => add('پروژه', p.title, p.description, 'projects'));
+    db.tasks.forEach((t) => add('وظیفه', t.title, t.priority, 'projects'));
+    Object.entries(db.chats).forEach(([agentId, arr]) => (arr || []).forEach((m) => add('گفتگو', getAgent(agentId)?.name || 'گفتگو', m.text, 'chat')));
+    db.youtube.channels.forEach((c) => add('کانال YouTube', c.name, c.url, 'creator'));
+    db.youtube.packs.forEach((p) => add('بسته ویدیو', p.title || p.idea, p.script, 'creator'));
+    db.soundcloud.tracks.forEach((t) => add('ترک SoundCloud', t.name, t.notes, 'soundcloud'));
+    db.library.forEach((x) => add('منبع', x.title, x.url, 'library'));
+    $('globalSearchResults').innerHTML = hits.length ? hits.slice(0, 100).map((h) => `<div class="search-hit" data-search-page="${h.page}"><span class="tag">${h.kind}</span> <b>${escapeHTML(h.title)}</b><p class="muted">${escapeHTML(String(h.body || '').slice(0, 180))}</p></div>`).join('') : '<div class="empty-state">نتیجه‌ای پیدا نشد.</div>';
+    document.querySelectorAll('[data-search-page]').forEach((el) => el.addEventListener('click', () => { $('searchModal').classList.add('hidden'); openPage(el.dataset.searchPage); }));
+  }
+
+  // Backup/import excludes all API credentials and transient keys.
+  $('exportBtn').addEventListener('click', exportBackup);
+  $('importFile').addEventListener('change', importBackup);
+  function exportBackup() {
+    const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob); const a = document.createElement('a');
+    a.href = url; a.download = `KEY_AI_4_backup_${new Date().toISOString().slice(0, 10)}.json`; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1200); showToast('فایل پشتیبان آماده شد.');
+  }
+  function importBackup(event) {
+    const file = event.target.files?.[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        if (!parsed || typeof parsed !== 'object' || (!Array.isArray(parsed.agents) && !parsed.chats)) throw new Error('ساختار فایل ناشناخته است.');
+        db = normalizeDB(parsed); addDefaultAgent(); saveDB(); showToast('بازیابی با موفقیت انجام شد. کلیدهای API باید دوباره تنظیم شوند.');
+      } catch (err) { showToast(`بازیابی ناموفق: ${err.message}`); }
+      event.target.value = '';
+    };
+    reader.onerror = () => showToast('خواندن فایل ناموفق بود.');
+    reader.readAsText(file);
+  }
+  $('resetBtn').addEventListener('click', () => {
+    if (!confirm('تمام دستیارها، گفتگوها، پروژه‌ها، یادداشت‌ها و آرشیوها حذف شوند؟ ابتدا پشتیبان بگیر.')) return;
+    db = emptyDB(); SESSION.apiKeys = Object.create(null); addDefaultAgent(); saveDB(); clearAgentForm(); showToast('فضای کاری تازه ساخته شد.');
+  });
+
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(String(text)); showToast('متن کپی شد.'); }
+    catch { window.prompt('متن را دستی کپی کن:', String(text)); }
+  }
+  window.addEventListener('online', renderDashboard);
+  window.addEventListener('offline', renderDashboard);
+  window.addEventListener('error', (event) => { console.error('Uncaught application error:', event.error || event.message); showToast('یک خطای برنامه رخ داد؛ بخش سلامت را بررسی کن.'); });
+  window.addEventListener('unhandledrejection', (event) => { console.error('Unhandled promise rejection:', event.reason); });
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault(); SESSION.installPrompt = event; $('installBtn').hidden = false;
+  });
+  $('installBtn').addEventListener('click', async () => {
+    if (!SESSION.installPrompt) return;
+    SESSION.installPrompt.prompt(); await SESSION.installPrompt.userChoice; SESSION.installPrompt = null; $('installBtn').hidden = true;
+  });
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch((err) => console.warn('Service worker unavailable:', err)));
+  }
+
+  renderAll();
+  openPage('dashboard');
+})();
+
+</script>
+</body>
+</html>

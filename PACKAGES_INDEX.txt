@@ -1,0 +1,18 @@
+KEY AI 4.0 - فهرست بسته‌ها
+
+این مجموعه شامل:
+- web/: اپ کامل وب/PWA
+- KEY_AI_4_0_Standalone.html: نسخه تک‌فایلی برای HTML-to-APK Builder
+- android/: پروژه Android Studio
+- backend/: سرور امن واسط Node.js
+- START_HERE_FA.txt: راهنمای سریع نصب و راه‌اندازی
+- README_FA.txt: معرفی و معماری مجموعه
+- QA_REPORT_FA.txt: گزارش ممیزی و آزمایش
+- VERSION.txt: نسخه مجموعه
+
+بسته‌های جداگانه نیز در کنار این پوشه ساخته شده‌اند:
+- KEY_AI_4_0_Web_PWA.zip
+- KEY_AI_4_0_HTML_to_APK.zip
+- KEY_AI_4_0_Android_Studio_Project.zip
+- KEY_AI_4_0_Backend.zip
+- KEY_AI_4_0_Full_Suite.zip

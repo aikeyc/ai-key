@@ -1,0 +1,4 @@
+KEY AI 4.0.1
+Build date: 2027-01-01
+Patch: OpenRouter catalog pagination (100 models/page), refreshed QA and package synchronization.
+Components: Web/PWA + Node.js backend + Android Studio WebViewAssetLoader project.
